@@ -4,11 +4,12 @@ import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  await app.listen(process.env.PORT ?? 3000);
 
-  const corsOrigin = process.env.CORS_ORIGIN ?? 'http://127.0.0.1:5173/';
+  const corsOrigin = process.env.CORS_ORIGIN ?? 'http://127.0.0.1:5173';
+  const allowedOrigins = corsOrigin.split(',').map((origin) => origin.trim());
+
   app.enableCors({
-    origin: corsOrigin,
+    origin: allowedOrigins,
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });
@@ -20,5 +21,7 @@ async function bootstrap() {
       transform: true,
     }),
   );
+
+  await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();
